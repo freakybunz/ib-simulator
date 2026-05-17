@@ -1,0 +1,56 @@
+/* IB Simulator — CSS custom properties */
+
+:root {
+  --bg-app:          #191919;
+  --bg-toolbar:      #1f1f1f;
+  --bg-cell:         #1e1e1e;
+  --bg-cell-hover:   #252525;
+  --bg-header:       #252525;
+  --bg-tab-bar:      #161616;
+  --border:          #3a3a3a;
+  --border-cell:     #2d2d2d;
+  --border-header:   #3d3d3d;
+  --gold:            #c9a84c;
+  --gold-light:      #e8c56d;
+  --text-primary:    #d4d4d4;
+  --text-label:      #a8a8a8;
+  --text-dim:        #555;
+  --sel-green:       #107C41;
+  --sel-bg:          rgba(16,124,65,0.06);
+  --edit-border:     #c9a84c;
+  --warn-border:     #c49a1a;
+  --scrollbar:       #3a3a3a;
+  --ctx-bg:          #252525;
+  --ctx-hover:       #303030;
+  --font-ui:         'Calibri', 'Arial', sans-serif;
+  --font-mono:       'Roboto Mono', 'Courier New', monospace;
+  --cell-h:          28px;
+  --header-h:        22px;
+  --row-font:        11px;
+}
+
+/* Light mode — warm parchment, easy on the eyes */
+html.light {
+  --bg-app:          #f0ede8;
+  --bg-toolbar:      #e8e4de;
+  --bg-cell:         #faf8f5;
+  --bg-cell-hover:   #f0ece6;
+  --bg-header:       #ddd9d2;
+  --bg-tab-bar:      #ccc8c1;
+  --border:          #bfbab2;
+  --border-cell:     #e0dbd4;
+  --border-header:   #b0aba2;
+  --text-primary:    #2a2520;
+  --text-label:      #5a5248;
+  --text-dim:        #9a9288;
+  --text-header:     #7a5e00;
+  --sel-green:       #107C41;
+  --sel-bg:          rgba(16,124,65,0.08);
+  --edit-border:     #7a5e00;
+  --warn-border:     #a07800;
+  --scrollbar:       #b8b2a8;
+  --ctx-bg:          #f5f2ee;
+  --ctx-hover:       #ebe7e2;
+  --gold:            #8a6800;
+  --gold-light:      #6a5000;
+}

@@ -1,0 +1,90 @@
+.root {
+  height: 32px;
+  background: var(--bg-tab-bar);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 6px;
+  gap: 2px;
+  flex-shrink: 0;
+  user-select: none;
+  order: 10;
+}
+
+.tab {
+  height: 26px;
+  padding: 0 14px;
+  background: var(--bg-toolbar);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  font-size: 11px;
+  font-family: 'Calibri','Arial',sans-serif;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.1s;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  min-width: 50px;
+}
+
+.tab:hover { color: var(--text-primary); }
+
+.active {
+  background: var(--bg-cell);
+  color: var(--gold-light);
+  border-color: var(--border);
+  border-bottom: 1px solid var(--bg-cell);
+  margin-bottom: -1px;
+  z-index: 1;
+}
+
+.addBtn {
+  height: 20px; width: 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  transition: color 0.1s, border-color 0.1s;
+}
+.addBtn:hover { color: var(--gold); border-color: var(--gold); }
+
+.renameInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-family: 'Calibri','Arial',sans-serif;
+  font-weight: 500;
+  width: 80px;
+  padding: 0;
+}
+
+/* Context menu */
+.ctxBack { position: fixed; inset: 0; z-index: 8999; }
+.ctxMenu {
+  position: fixed;
+  background: var(--ctx-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 0;
+  min-width: 140px;
+  z-index: 9000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  font-size: 12px;
+  font-family: 'Calibri','Arial',sans-serif;
+}
+.ctxItem { padding: 5px 14px; cursor: pointer; color: var(--text-primary); }
+.ctxItem:hover { background: var(--ctx-hover); }
+.danger { color: #e05050; }
+.danger:hover { background: rgba(200,50,50,0.15); }

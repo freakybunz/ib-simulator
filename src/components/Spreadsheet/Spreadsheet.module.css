@@ -1,0 +1,270 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.gridWrap {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) var(--bg-app);
+}
+.gridWrap::-webkit-scrollbar { width: 9px; height: 9px; }
+.gridWrap::-webkit-scrollbar-track { background: var(--bg-app); }
+.gridWrap::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
+.gridWrap::-webkit-scrollbar-corner { background: var(--bg-app); }
+
+/* ── Table ── */
+.table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  transform-origin: top left;
+  font-family: 'Calibri', 'Arial', sans-serif;
+  /* Prevent blinking text cursor anywhere in the table */
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.thead th { position: sticky; top: 0; z-index: 4; }
+
+/* ── Column headers (letter row) ── */
+.colHeader {
+  background: var(--bg-header);
+  color: var(--gold);
+  font-size: 11px;
+  font-family: 'Calibri', 'Arial', sans-serif;
+  font-weight: 700;
+  text-align: center;
+  border-right: 1px solid var(--border-header);
+  border-bottom: 2px solid var(--border-header);
+  height: var(--header-h);
+  user-select: none;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  position: relative;
+  padding: 0;
+}
+
+.colHeader.selCol {
+  background: color-mix(in srgb, var(--sel-green) 22%, var(--bg-header));
+  color: var(--gold-light);
+  border-bottom-color: var(--sel-green);
+}
+
+.cornerCell {
+  background: var(--bg-header);
+  border-right: 1px solid var(--border-header);
+  border-bottom: 2px solid var(--border-header);
+  cursor: default;
+}
+
+/* ── Row numbers ── */
+.rowNum {
+  width: 46px; min-width: 46px; max-width: 46px;
+  background: var(--bg-header);
+  color: var(--gold);
+  font-size: 11px;
+  font-family: 'Calibri', 'Arial', sans-serif;
+  font-weight: 700;
+  text-align: center;
+  border-right: 1px solid var(--border-header);
+  border-bottom: 1px solid var(--border-cell);
+  height: var(--cell-h);
+  user-select: none;
+  cursor: pointer;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.rowNum.selRow {
+  background: color-mix(in srgb, var(--sel-green) 22%, var(--bg-header));
+  color: var(--gold-light);
+  border-right-color: var(--sel-green);
+}
+
+/* ── Resize handle ── */
+.resizeHandle {
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 4px; cursor: col-resize; z-index: 1;
+}
+.resizeHandle:hover { background: var(--gold); opacity: 0.8; }
+
+/* ── Cells ── */
+.cell {
+  border-right: 1px solid var(--border-cell);
+  border-bottom: 1px solid var(--border-cell);
+  height: var(--cell-h);
+  min-height: var(--cell-h);
+  max-height: var(--cell-h);
+  font-family: 'Calibri', 'Arial', sans-serif;
+  color: var(--text-primary);
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  cursor: default;
+  vertical-align: middle;
+  background: var(--bg-cell);
+  /* Prevent any blinking text cursor */
+  -webkit-user-select: none;
+  user-select: none;
+  caret-color: transparent;
+}
+
+.cell:hover { background: var(--bg-cell-hover); }
+
+/* ── Selection ─────────────────────────────────────────────────────────────
+   The anchor cell rises above the range overlay (z-index trick) so it shows
+   its original background — Excel puts no fill on the anchor cell.
+   The green border is drawn by the sel-box overlay (z-index:120).        */
+.cell.selected {
+  position: relative; /* required for z-index to work on a <td> */
+  z-index: 115;       /* above rangeOverlay (110), below selBox (120) */
+  background: var(--bg-cell) !important; /* original color — no fill */
+}
+
+.frozenCol {
+  background: color-mix(in srgb, var(--bg-cell) 80%, var(--bg-header));
+}
+/* Frozen-col anchor: keep sticky + rise above range overlay */
+.frozenCol.selected {
+  position: sticky;   /* keep sticky behaviour */
+  z-index: 116;       /* above rangeOverlay AND above other frozen cells */
+  background: color-mix(in srgb, var(--bg-cell) 80%, var(--bg-header)) !important;
+}
+
+/* Row 0 column headers (Year 1, Year 2, Company, etc.) */
+.yearHeader { color: var(--gold) !important; font-weight: 700; }
+
+.labelCell { color: var(--text-label); }
+
+.sectionHeader {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--bg-cell) 55%, var(--bg-header));
+  font-size: 10px;
+}
+
+/* Cell content span */
+.cellDisplay {
+  display: block;
+  width: 100%;
+  padding: 0 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--cell-h);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.numCell { text-align: right; }
+
+/* ── Overlays ── */
+.selBox {
+  position: fixed;
+  border: 2px solid var(--sel-green);
+  pointer-events: none;
+  z-index: 120;
+}
+
+/* Range overlay: neutral gray fill like Excel — anchor cell punches through via z-index */
+.rangeOverlay {
+  position: fixed;
+  background: rgba(160, 160, 160, 0.10);
+  border: 1px solid rgba(160, 160, 160, 0.30);
+  pointer-events: none;
+  z-index: 110; /* below .cell.selected (115) and selBox (120) */
+}
+
+.fillHandle {
+  position: fixed;
+  width: 7px; height: 7px;
+  background: var(--sel-green);
+  border: 1px solid var(--bg-cell);
+  border-radius: 1px;
+  cursor: crosshair;
+  z-index: 130;
+}
+
+.fillOverlay {
+  position: fixed;
+  border: 1px dashed var(--sel-green);
+  background: rgba(16,124,65,0.04);
+  pointer-events: none;
+  z-index: 119;
+}
+
+/* ── Edit input (double-click only) ── */
+.editInput {
+  position: fixed;
+  background: var(--bg-app);
+  border: 2px solid var(--edit-border);
+  outline: none;
+  color: var(--text-primary);
+  font-family: 'Calibri', 'Arial', sans-serif;
+  caret-color: var(--text-primary);  /* visible caret inside edit input */
+  user-select: text;
+  -webkit-user-select: text;
+  padding: 0 7px;
+}
+
+/* ── Context menu ── */
+.ctxBack { position: fixed; inset: 0; z-index: 8999; }
+.ctxMenu {
+  position: fixed;
+  background: var(--ctx-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 0;
+  min-width: 185px;
+  z-index: 9000;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  font-size: 12px;
+  font-family: 'Calibri','Arial',sans-serif;
+}
+.ctxItem {
+  padding: 5px 14px; cursor: pointer;
+  color: var(--text-primary);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.ctxItem:hover { background: var(--ctx-hover); }
+.ctxShort { color: var(--text-dim); font-size: 11px; font-family: 'Calibri','Arial',sans-serif; }
+.ctxSep { height: 1px; background: var(--border); margin: 3px 0; }
+
+/* ── Tooltip ── */
+.tooltip {
+  position: fixed; z-index: 9999;
+  background: var(--bg-toolbar);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 9px 13px;
+  max-width: 310px;
+  pointer-events: none;
+  line-height: 1.55;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+  font-family: 'Calibri','Arial',sans-serif;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+.tipTitle   { color: var(--gold); font-weight: 700; margin-bottom: 4px; font-size: 14px; }
+.tipBody    { color: var(--text-primary); margin-bottom: 6px; line-height: 1.5; }
+.tipFormula {
+  font-family: 'Roboto Mono','Courier New',monospace;
+  font-size: 11px;
+  color: #5cda94;
+  background: rgba(16,124,65,0.12);
+  padding: 4px 8px;
+  border-radius: 3px;
+  margin-top: 4px;
+  display: block;
+}
